@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DECO LitVM Bridge UI — unofficial testnet</title>
+<meta name="description" content="Unofficial LTC testnet to LitVM (chain 4441) bridge summary UI. Testnet only, zero real money.">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--card:#121a23;--line:#243242;--txt:#e8eef4;--mut:#9fb0c0;--acc:#4cc2ff;--ok:#3fb68b;--warn:#e3b341;--bad:#f47067}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:20px}
+h1{margin:.2em 0;font-size:2rem}h2{margin:.1em 0 .6em;font-size:1.15rem}a{color:var(--acc);word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;word-break:break-all}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0d141c;color:var(--txt);margin:6px 0}
+button,.btn{display:inline-block;padding:9px 14px;margin:6px 6px 6px 0;border-radius:8px;border:1px solid var(--line);background:#1b2836;color:var(--txt);cursor:pointer;text-decoration:none;font-size:.95rem}
+button:hover,.btn:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;padding:2px 10px;border:1px solid var(--warn);border-radius:999px;color:var(--warn);font-size:.85rem}
+ul{padding-left:1.2em}li{margin:.35em 0}.stat{font-size:1.5rem;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">Unofficial &middot; testnet only &middot; zero real money</span>
+<h1>DECO LitVM Bridge UI</h1>
+<p class="mut">Modular summary page for the LTC testnet &rarr; LitVM testnet bridge tool (chain <strong>4441</strong>). No official LitVM bridge is published yet; this is an independent experiment, not affiliated with Litecoin or LitVM.</p>
+<p class="warn"><strong>Never enter a seed phrase or private key here or anywhere this page links to.</strong> This page never asks for one. It only reads public balances and asks your wallet to connect / switch network.</p>
+</header>
+<main class="grid">
+<section class="card" id="summary">
+<h2>Summary</h2>
+<p><span class="stat">12/12</span> tests passing</p>
+<ul>
+<li>Chain: LitVM testnet <strong>4441</strong> (<code>0x1159</code>), gas token zkLTC</li>
+<li>RPC: <code>https://rpc.testnet.liteforge.zeeve.net/</code></li>
+<li>Explorer: <a href="https://explorer.testnet.liteforge.zeeve.net/">explorer.testnet.liteforge.zeeve.net</a></li>
+<li>Deploy + first mint total gas: <strong>2362255</strong></li>
+<li>Bridge balance / TestLTC supply: <strong>0.007</strong> (verified on-chain)</li>
+<li>Replay protection verified: second mint reverted</li>
+<li>tLTC faucet received: <strong>0.01</strong> tLTC</li>
+</ul>
+</section>
+<section class="card" id="ltc">
+<h2>1. LTC testnet address</h2>
+<p class="mut">Paste a Litecoin <em>testnet</em> address (<code>tltc1&hellip;</code>). It is validated locally, then its public balance is read from the Bitcore API. Nothing is sent anywhere else.</p>
+<label for="addr">tLTC address</label>
+<input id="addr" placeholder="tltc1q..." autocomplete="off" spellcheck="false">
+<button id="check" type="button">Validate &amp; check balance</button>
+<button id="useEscrow" type="button">Use escrow address</button>
+<p id="addrOut" class="mono" aria-live="polite"></p>
+</section>
+<section class="card" id="escrow">
+<h2>2. Escrow deposit (testnet)</h2>
+<p class="mut">Bridge escrow address:</p>
+<p class="mono" id="escrowAddr">tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j</p>
+<button id="copyEscrow" type="button">Copy escrow address</button>
+<label for="amount">Amount (tLTC, optional)</label>
+<input id="amount" type="number" min="0" step="0.00000001" placeholder="0.001">
+<p><a class="btn" id="uriLink" href="litecoin:tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j">Open in Litecoin wallet</a></p>
+<p class="mono mut" id="uriText">litecoin:tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j</p>
+<p class="mut">Testnet coins only. Sending mainnet LTC here would lose it.</p>
+</section>
+<section class="card" id="litvm">
+<h2>3. LitVM wallet (chain 4441 guard)</h2>
+<p class="mut">Connects an injected EVM wallet and guards the network: if you are not on chain 4441 it asks the wallet to switch (adding LitVM testnet if needed) and refuses to proceed otherwise. This page sends no transactions.</p>
+<button id="connect" type="button">Connect wallet</button>
+<p id="walletOut" class="mono" aria-live="polite">Not connected.</p>
+</section>
+<section class="card" id="contracts">
+<h2>Contracts &amp; transactions</h2>
+<ul>
+<li>TestLTC: <a href="https://explorer.testnet.liteforge.zeeve.net/address/0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4">0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4</a></li>
+<li>LitVMBridge: <a href="https://explorer.testnet.liteforge.zeeve.net/address/0x7AC931E6DDE9E52849B834cB0a38c011626d7920">0x7AC931E6DDE9E52849B834cB0a38c011626d7920</a></li>
+<li>First tx: <a href="https://explorer.testnet.liteforge.zeeve.net/tx/0x4a44a5a91da1895cc23791b3bbe97b72b55bf8aa8ad5f69d2200677340665867">0x4a44a5a9&hellip;0665867</a></li>
+<li>Latest tx: <a href="https://explorer.testnet.liteforge.zeeve.net/tx/0xe42e60a7ab58dd94d11949dc88bad2d1dad34f97b8eb08f151cb72e01e0e8dc3">0xe42e60a7&hellip;0e8dc3</a></li>
+<li>tLTC faucet tx: <code>3e4b660659269f43e6af64d065c0675e432cf85b1c1984e981faab02edff30d7</code></li>
+<li>Repo: <a href="https://github.com/0xspotonchain/deco-litvm-bridge">github.com/0xspotonchain/deco-litvm-bridge</a></li>
+</ul>
+</section>
+<section class="card" id="how">
+<h2>How it works</h2>
+<ol>
+<li>Send tLTC to the escrow address above (testnet only).</li>
+<li>The bridge watcher credits the matching TestLTC on LitVM testnet (chain 4441).</li>
+<li>Replay protection: each LTC deposit can mint only once &mdash; a second mint reverts (verified).</li>
+</ol>
+<p class="mut">Static page: inline CSS/JS only, no tracking, no seed input, no transaction signing.</p>
+</section>
+</main>
+<footer class="mut">
+<p>Unofficial experiment &middot; testnet only &middot; zero real money &middot; Muse 3TPA8I</p>
+</footer>
+<script>
+'use strict';
+var ESCROW='tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j';
+var CHAIN_ID=4441, CHAIN_HEX='0x1159';
+function $(id){return document.getElementById(id)}
+function cleanAddress(v){v=(v||'').trim();if(v.toLowerCase().indexOf('litecoin:')===0)v=v.slice(9);return v.split('?')[0].trim()}
+function isTestnetAddress(a){
+ if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{38}$/.test(a))return true;
+ if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/.test(a))return true;
+ if(/^[mn2][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a))return true;
+ return false;
+}
+$('useEscrow').addEventListener('click',function(){$('addr').value=ESCROW;$('check').click()});
+$('check').addEventListener('click',function(){
+ var a=cleanAddress($('addr').value),out=$('addrOut');
+ if(!isTestnetAddress(a)){out.innerHTML='<span class="bad">Invalid Litecoin testnet address.</span> Expected tltc1... (mainnet ltc1... is rejected).';return}
+ out.textContent='Valid testnet address. Reading balance from Bitcore...';
+ fetch('https://api.bitcore.io/api/LTC/testnet/address/'+encodeURIComponent(a))
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(function(j){
+  var sat=(j.balance!=null?j.balance:(j.confirmed!=null?j.confirmed:0));
+  var un=j.unconfirmed!=null?j.unconfirmed:0;
+  out.innerHTML='<span class="ok">Valid.</span> Balance: <strong>'+(sat/1e8)+' tLTC</strong>'+(un?' (unconfirmed '+(un/1e8)+' tLTC)':'')+'<br>'+a;
+ })
+ .catch(function(e){out.innerHTML='<span class="warn">Valid address, but Bitcore lookup failed ('+e.message+').</span> Check it on a Litecoin testnet explorer: '+a});
+});
+function updateUri(){
+ var amt=parseFloat($('amount').value);
+ var uri='litecoin:'+ESCROW+((amt>0)?('?amount='+amt):'');
+ $('uriLink').href=uri;$('uriText').textContent=uri;
+}
+$('amount').addEventListener('input',updateUri);updateUri();
+$('copyEscrow').addEventListener('click',function(){
+ var b=this;
+ if(navigator.clipboard){navigator.clipboard.writeText(ESCROW).then(function(){b.textContent='Copied'}).catch(function(){b.textContent='Copy failed'})}
+});
+$('connect').addEventListener('click',function(){
+ var out=$('walletOut');
+ if(!window.ethereum){out.innerHTML='<span class="warn">No injected EVM wallet found.</span> Install one, then connect. Never type a seed phrase into a web page.';return}
+ out.textContent='Connecting...';
+ window.ethereum.request({method:'eth_requestAccounts'})
+ .then(function(accts){return ensureChain().then(function(){return accts[0]})})
+ .then(function(acct){
+  return window.ethereum.request({method:'eth_getBalance',params:[acct,'latest']}).then(function(hex){
+   var bal=Number(BigInt(hex))/1e18;
+   out.innerHTML='<span class="ok">Connected on LitVM testnet (chain 4441).</span><br>'+acct+'<br>Balance: '+bal+' zkLTC';
+  });
+ })
+ .catch(function(e){out.innerHTML='<span class="bad">Guard stopped connection:</span> '+(e&&e.message?e.message:e)});
+});
+function ensureChain(){
+ return window.ethereum.request({method:'eth_chainId'}).then(function(id){
+  if(parseInt(id,16)===CHAIN_ID)return true;
+  return window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN_HEX}]})
+  .catch(function(e){
+   if(e&&e.code===4902){
+    return window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:CHAIN_HEX,chainName:'LitVM Testnet',nativeCurrency:{name:'zkLTC',symbol:'zkLTC',decimals:18},rpcUrls:['https://rpc.testnet.liteforge.zeeve.net/'],blockExplorerUrls:['https://explorer.testnet.liteforge.zeeve.net/']}]});
+   }
+   throw e;
+  })
+  .then(function(){return window.ethereum.request({method:'eth_chainId'})})
+  .then(function(id2){if(parseInt(id2,16)!==CHAIN_ID)throw new Error('Wrong network: chain '+parseInt(id2,16)+', need 4441. Nothing was sent.');return true});
+ });
+}
+</script>
+</body>
+</html>
