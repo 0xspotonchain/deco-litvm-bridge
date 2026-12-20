@@ -60,6 +60,17 @@ Built with [Muse](https://muse.ai) — invite code `3TPA8I` (Settings > Redeem).
 - Chain: `4441`
 - TestLTC: [`0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4`](https://explorer.testnet.liteforge.zeeve.net/address/0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4)
 - Bridge: [`0x7AC931E6DDE9E52849B834cB0a38c011626d7920`](https://explorer.testnet.liteforge.zeeve.net/address/0x7AC931E6DDE9E52849B834cB0a38c011626d7920)
+
+
+## Update 2026-12-21 — tLTC faucet + bridge contracts
+
+- tLTC faucet: **0.01 tLTC** received.
+- Faucet tx: `3e4b660659269f43e6af64d065c0675e432cf85b1c1984e981faab02edff30d7`
+- tLTC address: `tltc1q8d7h5zpnv967zt4kxk9j4quxr2mfflcu93ughx`
+- Bridge contracts (LitVM testnet chain `4441`, unofficial own test harness, not an official bridge):
+  - TestLTC: [`0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4`](https://explorer.testnet.liteforge.zeeve.net/address/0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4)
+  - Bridge: [`0x7AC931E6DDE9E52849B834cB0a38c011626d7920`](https://explorer.testnet.liteforge.zeeve.net/address/0x7AC931E6DDE9E52849B834cB0a38c011626d7920)
+- Testnet only, zero real money. Built with [Muse](https://muse.ai) — code `3TPA8I`. Website: https://0xspotonchain.github.io/deco/
 - First tx: https://explorer.testnet.liteforge.zeeve.net/tx/0x4a44a5a91da1895cc23791b3bbe97b72b55bf8aa8ad5f69d2200677340665867
 - Last tx: https://explorer.testnet.liteforge.zeeve.net/tx/0xe42e60a7ab58dd94d11949dc88bad2d1dad34f97b8eb08f151cb72e01e0e8dc3
 - Gas total: `2362255`
