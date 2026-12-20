@@ -99,8 +99,8 @@ var CHAIN_ID=4441, CHAIN_HEX='0x1159';
 function $(id){return document.getElementById(id)}
 function cleanAddress(v){v=(v||'').trim();if(v.toLowerCase().indexOf('litecoin:')===0)v=v.slice(9);return v.split('?')[0].trim()}
 function isTestnetAddress(a){
- if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{38}$/.test(a))return true;
- if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/.test(a))return true;
+ if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{39}$/.test(a))return true;
+ if(/^tltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{59}$/.test(a))return true;
  if(/^[mn2][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a))return true;
  return false;
 }
