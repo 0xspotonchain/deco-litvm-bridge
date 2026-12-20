@@ -109,7 +109,7 @@ Built with [Muse](https://muse.ai) — code `3TPA8I`.
 
 ## Update 2026-12-21 — LTC faucet new claim
 
-- **New LTC testnet faucet claim: 0.01** received (unconfirmed).
+- **New LTC testnet faucet claim: 0.01** received (confirmed).
 - Claim tx: `a6288c430ae799d4307f6bad3c0cb0daaf19b872fe2e5adccdf7c4678c4afb97`
 - Balance: **0.038985 total** (0.038985 confirmed) + escrow 0.001.
 - Faucet: hourly scheduled; **next claim 04:54 GMT+7**.
