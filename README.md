@@ -80,3 +80,16 @@ Built with [Muse](https://muse.ai) — invite code `3TPA8I` (Settings > Redeem).
 - Tests: **7/7 passing**
 
 Built with [Muse](https://muse.ai) — code `3TPA8I`.
+
+
+## UI — GitHub Pages (2026-12-21)
+
+- Live UI: https://0xspotonchain.github.io/deco-litvm-bridge/ui/
+- Source: [`ui/index.html`](ui/index.html) — modular static summary page, inline CSS/JS only (no build step, no tracking).
+- LTC testnet module: paste a `tltc1...` address, local validation (mainnet `ltc1...` rejected), public balance read from the Bitcore API (`api.bitcore.io/api/LTC/testnet/address/...`).
+- Escrow module: escrow `tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j`, copy button and `litecoin:tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j` URI with optional amount.
+- LitVM module: injected-wallet connect with chain **4441** guard (switch/add network, refuse wrong chain, send no transactions).
+- Contracts & tx links: TestLTC `0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4`, Bridge `0x7AC931E6DDE9E52849B834cB0a38c011626d7920`, first/last tx on the explorer.
+- Tests: **12/12 passing**.
+- **Unofficial**, testnet only, zero real money. **Never enter a seed phrase or private key** — the UI never asks for one.
+- Built with [Muse](https://muse.ai) — code `3TPA8I`.
