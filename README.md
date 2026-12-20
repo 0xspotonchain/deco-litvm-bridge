@@ -51,3 +51,21 @@ A bridge tool for moving test LTC value toward the LitVM testnet (zkLTC), built 
 ## Built with Muse
 
 Built with [Muse](https://muse.ai) — invite code `3TPA8I` (Settings > Redeem).
+
+
+## Deployed — unofficial own test harness (2026-12-21)
+
+> **Unofficial:** this is our own test harness deployed on the LitVM testnet. It is not an official bridge. Testnet only, zero real money.
+
+- Chain: `4441`
+- TestLTC: [`0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4`](https://explorer.testnet.liteforge.zeeve.net/address/0xBF4659756d2e5BF3883766150A2EDb1bE8cAd8D4)
+- Bridge: [`0x7AC931E6DDE9E52849B834cB0a38c011626d7920`](https://explorer.testnet.liteforge.zeeve.net/address/0x7AC931E6DDE9E52849B834cB0a38c011626d7920)
+- First tx: https://explorer.testnet.liteforge.zeeve.net/tx/0x4a44a5a91da1895cc23791b3bbe97b72b55bf8aa8ad5f69d2200677340665867
+- Last tx: https://explorer.testnet.liteforge.zeeve.net/tx/0xe42e60a7ab58dd94d11949dc88bad2d1dad34f97b8eb08f151cb72e01e0e8dc3
+- Gas total: `2362255`
+- tLTC balance: `0.007`
+- tLTC supply: `0.007`
+- Replay protection: replay attempt reverted
+- Tests: **7/7 passing**
+
+Built with [Muse](https://muse.ai) — code `3TPA8I`.
