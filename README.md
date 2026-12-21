@@ -1,6 +1,6 @@
 # deco-litvm-bridge
 
-**LTC -> LitVM testnet bridge tool.** Testnet only, zero real money, no mainnet claims, no secrets in this repo. LTC testnet balance **0.188985 total** (0.188985 confirmed) after new 0.01 faucet claim, tx `b0aa6ccc5dace635d42cff6351a2be7b5f49ac469d421a20c89bfac0765cc7ae`, next claim 21:48 GMT+7.
+**LTC -> LitVM testnet bridge tool.** Testnet only, zero real money, no mainnet claims, no secrets in this repo. LTC testnet balance **0.198985 total** (0.198985 confirmed) after new 0.01 faucet claim, tx `5b4023f97f8d2aca01f149d2a34a4ee42e9376738ad6323b0fda9b0d25294f9d`, next claim 22:50 GMT+7.
 
 > **Publishing limitation:** this public repo was created through the GitHub web UI from a cloud browser, which cannot upload the VM ZIP raw source. This README is the public summary; the ZIP delivered in chat is the full source.
 
@@ -102,7 +102,7 @@ Built with [Muse](https://muse.ai) — code `3TPA8I`.
 - Escrow: `tltc1q7pd84epxnz47d2wj5rkdydn4zh377p8vsgqw4j`
 - Mint tx (LitVM Liteforge testnet): [`0xa28967c700021b58206ef19b752ad2428cc7c068bc88c0db914cb9d1404f7f36`](https://explorer.testnet.liteforge.zeeve.net/tx/0xa28967c700021b58206ef19b752ad2428cc7c068bc88c0db914cb9d1404f7f36) — gas `88225`
 - tLTC: `0.007` → `0.008`
-- Faucet: hourly scheduled (new claim below; next claim 21:48 GMT+7).
+- Faucet: hourly scheduled (new claim below; next claim 22:50 GMT+7).
 - Unofficial own test harness, testnet only, zero real money.
 - Built with [Muse](https://muse.ai) — code `3TPA8I`.
 
@@ -110,8 +110,8 @@ Built with [Muse](https://muse.ai) — code `3TPA8I`.
 ## Update 2026-12-21 — LTC faucet new claim
 
 - **New LTC testnet faucet claim: 0.01** received (confirmed).
-- Claim tx: `b0aa6ccc5dace635d42cff6351a2be7b5f49ac469d421a20c89bfac0765cc7ae`
-- Balance: **0.188985 total** (0.188985 confirmed) + escrow 0.001.
-- Faucet: hourly scheduled; **next claim 21:48 GMT+7**.
+- Claim tx: `5b4023f97f8d2aca01f149d2a34a4ee42e9376738ad6323b0fda9b0d25294f9d`
+- Balance: **0.198985 total** (0.198985 confirmed) + escrow 0.001.
+- Faucet: hourly scheduled; **next claim 22:50 GMT+7**.
 - Unofficial own test harness, testnet only, zero real money.
 - Built with [Muse](https://muse.ai) — code `3TPA8I`.
