@@ -1,6 +1,6 @@
 # deco-litvm-bridge
 
-**LTC -> LitVM testnet bridge tool.** Testnet only, zero real money, no mainnet claims, no secrets in this repo. LTC testnet balance **0.218985 total** (0.218985 confirmed) after new 0.01 faucet claim, tx `acc92a009c28d88940b80307fe6254383e7e5a136e03cf15f63a0e6c4df3d109`, next claim 00:52 GMT+7.
+**LTC -> LitVM testnet bridge tool.** Testnet only, zero real money, no mainnet claims, no secrets in this repo. LTC testnet balance **0.228985 total** (0.228985 confirmed) after new 0.01 faucet claim, tx `3a9ddf46cb1e4ceb78f832ab34192d46f79a2703a3cafc2cf1921325af9261b7`, next claim 01:54 GMT+7.
 
 > **Publishing limitation:** this public repo was created through the GitHub web UI from a cloud browser, which cannot upload the VM ZIP raw source. This README is the public summary; the ZIP delivered in chat is the full source.
 
@@ -125,8 +125,11 @@ Built with [Muse](https://muse.ai) — code `3TPA8I`.
 - Unofficial own test harness, testnet only, zero real money.
 - Built with [Muse](https://muse.ai) — code `3TPA8I`.
 
+## Update 2026-12-22 — LTC faucet new claim (00:54 GMT+7)
 
-
-
-
-
+- **New LTC testnet faucet claim: 0.01** received (confirmed).
+- Claim tx: `3a9ddf46cb1e4ceb78f832ab34192d46f79a2703a3cafc2cf1921325af9261b7`
+- Balance: **0.228985 total** (0.228985 confirmed) + escrow 0.001.
+- Faucet: hourly scheduled; **next claim 01:54 GMT+7** (2026-12-22).
+- Unofficial own test harness, testnet only, zero real money.
+- Built with [Muse](https://muse.ai) — code `3TPA8I`.
